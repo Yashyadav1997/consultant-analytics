@@ -8,11 +8,11 @@ A small toolkit for independent marketing consultants who work with one client a
 
 It runs locally on files you give it. It makes no network calls and sends nothing anywhere, so client exports stay on your machine (handle them in line with your confidentiality agreements).
 
-> **Status: version 0.1, early.** Tested on seeded, invented data only (30 automated tests; two key checks were confirmed to fail when the code is deliberately broken). It has not been run on a real client's exports. The accounting engine is copied from the sister repository `d2c-analytics`.
+> **Status: version 0.1, early.** Tested on seeded, invented data only (30 automated tests here, two key checks confirmed to fail when the code is deliberately broken, plus the 30 in `analytics-core`). It has not been run on a real client's exports. The accounting engine comes from the shared package [analytics-core](https://github.com/Yashyadav1997/analytics-core).
 
 ## Try it
 
-Python 3.10 or later, no dependencies.
+Python 3.10 or later. The only dependency is `analytics-core`, which `pip install .` fetches from its git repository (while that repository is private, git needs credentials with access to it).
 
 ```bash
 pip install .                    # or run in place: PYTHONPATH=src python -m consultant_analytics ...
@@ -64,12 +64,12 @@ A two-arm conversion test, 5% significance, 80% power, normal approximation. For
 
 ## Provenance
 
-The engine in `src/consultant_analytics/core/` is copied from `d2c-analytics` 0.1.0 at commit 6d79202 (see `docs/design-notes.md`). The formulas descend from the course repository [Marketing-Analytics](https://github.com/Yashyadav1997/Marketing-Analytics): Modules 1 and 3 (economics and reconciliation) and Module 5 (sample size).
+The engine is the shared `analytics-core` package (see `docs/design-notes.md`). The formulas descend from the course repository [Marketing-Analytics](https://github.com/Yashyadav1997/Marketing-Analytics): Modules 1 and 3 (economics and reconciliation) and Module 5 (sample size).
 
 ## Development
 
 ```bash
-PYTHONPATH=src python -m unittest discover -s tests
+PYTHONPATH=src:../analytics-core/src python -m unittest discover -s tests
 ```
 
 No licence has been chosen yet; until one is added, all rights are reserved.

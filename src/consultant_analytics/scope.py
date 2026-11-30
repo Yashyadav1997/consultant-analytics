@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .core.schema import DataError
+from analytics_core.schema import DataError
 
 DEFAULT_LIFTS = (0.0, 0.02, 0.05, 0.10, 0.15)
 

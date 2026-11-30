@@ -9,7 +9,7 @@ from __future__ import annotations
 from math import ceil
 from statistics import NormalDist
 
-from .core.schema import DataError
+from analytics_core.schema import DataError
 
 _N = NormalDist()
 

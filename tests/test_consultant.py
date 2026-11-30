@@ -9,9 +9,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from consultant_analytics import cli, diagnose as D, scope as SC, testsize as T  # noqa: E402
-from consultant_analytics.core import demo as core_demo, economics as E  # noqa: E402
-from consultant_analytics.core.reconcile import load_analytics, load_ledger  # noqa: E402
-from consultant_analytics.core.schema import DataError  # noqa: E402
+from analytics_core import demo as core_demo, economics as E  # noqa: E402
+from analytics_core.reconcile import load_analytics, load_ledger  # noqa: E402
+from analytics_core.schema import DataError  # noqa: E402
 
 
 class Scope(unittest.TestCase):
@@ -202,8 +202,8 @@ class Cli(unittest.TestCase):
             self.assertTrue((Path(d) / "ledger.csv").exists())
 
 
-class VendoredCore(unittest.TestCase):
-    def test_includes_the_zero_cac_fix(self):
+class SharedCore(unittest.TestCase):
+    def test_core_version_has_the_zero_cac_fix(self):
         orders = [dict(order_id="1", customer_id="A", order_date=date(2026, 2, 5), gross_value=1000.0, discount=0.0, cogs=400.0, status="delivered")]
         rows = E.monthly_economics(orders, [dict(month="2026-01", category="media", amount=500.0)])
         self.assertIsNone(rows[0].loaded_cac)

@@ -11,7 +11,7 @@
 
 ## Shared code
 
-`src/consultant_analytics/core/` is copied from `d2c-analytics` at commit 6d79202, which includes the fix for months with no cost rows reporting a CAC of zero. Three products now carry copies of the same core (d2c-analytics, agency-analytics, consultant-analytics). That is the point at which extracting a shared package is justified, since there are now three real consumers of the same functions. It has not been done here; it would be a change across all three repositories and should be agreed first.
+The engine is the `analytics-core` package, pinned to the commit that is release 0.1.0 (`0b0edcd`). It was extracted once three products (d2c-analytics, agency-analytics, consultant-analytics) needed the same functions. The extraction was checked by capturing every command's output beforehand and confirming it was byte-identical afterwards; the fix for months with no cost rows reporting a CAC of 0 is part of the core and has a regression test there.
 
 ## Not decided (these belong to the product owner)
 

@@ -10,8 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from .core.economics import cohort_curves, monthly_economics, pooled_payback
-from .core.reconcile import reconcile
+from analytics_core.economics import cohort_curves, monthly_economics, pooled_payback
+from analytics_core.reconcile import reconcile
 
 LOADED_VS_PLATFORM = 1.5      # flag when loaded CAC is at least this multiple of media-only CAC
 RECON_GAP = 0.05

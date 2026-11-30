@@ -7,10 +7,10 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .core import demo as core_demo
-from .core.economics import COST_CATEGORIES, validate_orders
-from .core.reconcile import load_analytics, load_ledger
-from .core.schema import DataError, parse_date, parse_money, parse_month, read_table, require_unique
+from analytics_core import demo as core_demo
+from analytics_core.economics import COST_CATEGORIES, validate_orders
+from analytics_core.reconcile import load_analytics, load_ledger
+from analytics_core.schema import DataError, parse_date, parse_money, parse_month, read_table, require_unique
 from .diagnose import diagnose, render
 from .scope import DEFAULT_LIFTS, render_scope, scope
 from .testsize import plan, render_plan
